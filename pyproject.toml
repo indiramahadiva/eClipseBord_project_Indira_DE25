@@ -16,4 +16,5 @@ members = [
 dev = [
     "ipykernel>=7.3.0",
     "jupyter>=1.1.1",
+    "matplotlib>=3.11.1",
 ]
