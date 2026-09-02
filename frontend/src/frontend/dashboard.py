@@ -3,7 +3,7 @@ import httpx
 import pandas as pd
 import os
 
-# localhost when run directly, docker service name in compose, azure url in prod
+# localhost when run directly, docker service name in compose
 BASE_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
 
 
@@ -13,7 +13,7 @@ def main():
 
     st.write(BASE_URL)
 
-    stats = httpx.get(f"{BASE_URL}/eclipses/stats").json()
+    stats = httpx.get(f"{BASE_URL}/eclipses/stats", timeout=30).json()
     df = pd.DataFrame(stats)
 
     st.markdown("## Where eclipses land")
